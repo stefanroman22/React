@@ -9,7 +9,7 @@ export function HomePage(){
           <img className="logo"
             src="images/logo-white.png" />
           <img className="mobile-logo"
-            src="images/mobile-logo-white.png" />
+            src="images/mobile-logo-white.png"mnju67 />
         </a>
       </div>
 
