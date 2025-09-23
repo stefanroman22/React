@@ -1,14 +1,18 @@
 import { useEffect, useState } from "react";
 import { Header } from "../../components/Header";
 import "./HomePage.css";
-import axios from "axios";
 import ProductsGrid from "./ProductsGrid";
+import axios from "axios";
 //import {products} from '../../starting-code/data/products';
 export function HomePage({ cart }) {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
-    axios.get("/api/products").then((response) => setProducts(response.data));
+    const getData = async () => {
+      const response = await axios.get("/api/products");
+      setProducts(response.data);
+    };
+    getData(); 
   }, []);
   return (
     <>

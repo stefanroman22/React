@@ -1,6 +1,6 @@
 
 import { Link } from "react-router";
-import { Header } from "../components/Header";
+import { Header } from '../../components/Header'
 import "./Tracking.css";
 export function TrackingPage() {
   return (
