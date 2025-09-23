@@ -1,4 +1,5 @@
 
+import { Link } from "react-router";
 import { Header } from "../components/Header";
 import "./Tracking.css";
 export function TrackingPage() {
@@ -9,9 +10,9 @@ export function TrackingPage() {
 
       <div className="tracking-page">
         <div className="order-tracking">
-          <a className="back-to-orders-link link-primary" href="order">
+          <Link className="back-to-orders-link link-primary" to="order">
             View all orders
-          </a>
+          </Link>
 
           <div className="delivery-date">Arriving on Monday, June 13</div>
 
