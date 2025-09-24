@@ -5,12 +5,17 @@ import axios from "axios";
 function Product({ product, loadCart }) {
   const [quantity, setQuantity] = useState(1);
   const addToCart = async () => {
-          await axios.post("/api/cart-items", {
-            productId: product.id,
-            quantity,
-          });
-          await loadCart()
-    }
+    setAddedMessage(true);
+    await axios.post("/api/cart-items", {
+      productId: product.id,
+      quantity,
+    });
+    await loadCart();
+    setTimeout(() => {
+      setAddedMessage(false);
+    }, 1000);
+  };
+  const [addedMessage, setAddedMessage] = useState(false);
   return (
     <div className="product-container">
       <div className="product-image-container">
@@ -59,9 +64,12 @@ function Product({ product, loadCart }) {
         Added
       </div>
 
-      <button
-        className="add-to-cart-button button-primary"
-        onClick={addToCart}>
+      {addedMessage && (
+        <div className="add-to-cart-message" style={{ color: "green", position: "absolute", top: "450px", transition: "0.3s"}}>
+          ✔ Added
+        </div>
+      )}
+      <button className="add-to-cart-button button-primary" onClick={addToCart}>
         Add to Cart
       </button>
     </div>
