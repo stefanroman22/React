@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import "./header.css";
 export function Header({ cart }) {
-  console.log(cart);
+
   let totalQuantity = 0;
   cart.forEach((element) => {
     totalQuantity += element.quantity;
