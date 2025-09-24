@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { formatMoney } from "../../utils/money";
 import axios from "axios";
+import "./HomePage.css"
 
 function Product({ product, loadCart }) {
   const [quantity, setQuantity] = useState(1);
@@ -64,11 +65,10 @@ function Product({ product, loadCart }) {
         Added
       </div>
 
-      {addedMessage && (
-        <div className="add-to-cart-message" style={{ color: "green", position: "absolute", top: "450px", transition: "0.3s"}}>
+      
+        <div className={`add-to-cart-message ${addedMessage ? "show" : ""}`}>
           ✔ Added
         </div>
-      )}
       <button className="add-to-cart-button button-primary" onClick={addToCart}>
         Add to Cart
       </button>

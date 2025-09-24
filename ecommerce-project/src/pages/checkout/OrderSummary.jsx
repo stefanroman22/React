@@ -3,7 +3,7 @@ import { formatMoney } from "../../utils/money";
 import dayjs from "dayjs";
 import DeliveryOptions from "./DeliveryOptions";
 
-function OrderSummary({cart, deliveryOptions}) {
+function OrderSummary({cart, deliveryOptions, loadCart}) {
   return (
     <div className="order-summary">
       {deliveryOptions.length > 0 &&
@@ -46,7 +46,7 @@ function OrderSummary({cart, deliveryOptions}) {
                   </div>
                 </div>
 
-                <DeliveryOptions deliveryOptions={deliveryOptions} cartItem={cartItem}/>
+                <DeliveryOptions deliveryOptions={deliveryOptions} cartItem={cartItem} loadCart={loadCart}/>
               </div>
             </div>
           );
